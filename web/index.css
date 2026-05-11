@@ -1,0 +1,218 @@
+/* =====================================================
+   index.css — Page : Liste des Concours
+   ===================================================== */
+
+/* ---------- Barre de statistiques ---------- */
+.stats-bar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    flex: 1 1 140px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.stat-item:hover {
+    border-color: var(--clr-accent);
+    box-shadow: var(--shadow-glow);
+}
+
+.stat-number {
+    font-family: var(--font-body);
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--clr-accent);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--clr-muted);
+}
+
+/* ---------- Conteneur de table ---------- */
+.table-wrap {
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 48px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- Table ---------- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.data-table thead tr {
+    border-bottom: 2px solid var(--clr-border);
+}
+
+.data-table th {
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    text-align: left;
+    white-space: nowrap;
+    background: var(--clr-surface);
+}
+
+.data-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--clr-border);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+.data-table tbody tr {
+    transition: background .15s;
+}
+
+.data-table tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+
+/* Animation d'entrée */
+@keyframes rowIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.row-animate {
+    animation: rowIn .35s ease both;
+}
+
+/* Cellules spéciales */
+.cell-id {
+    font-family: var(--font-body);
+    font-size: .78rem;
+    color: var(--clr-muted);
+    font-weight: 700;
+}
+
+.cell-titre {
+    font-weight: 600;
+    color: var(--clr-text);
+}
+
+.cell-date {
+    font-variant-numeric: tabular-nums;
+    color: var(--clr-muted);
+}
+
+.cell-coeff {
+    font-family: var(--font-body);
+    font-weight: 800;
+    color: var(--clr-accent2);
+}
+
+.cell-nb { text-align: center; }
+
+/* Badge catégorie */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: var(--clr-accent);
+    border-radius: 100px;
+    font-size: .78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Pill participant count */
+.pill {
+    display: inline-block;
+    min-width: 28px;
+    padding: 3px 8px;
+    background: var(--clr-surface2);
+    border-radius: 100px;
+    text-align: center;
+    font-weight: 700;
+    font-size: .85rem;
+}
+
+/* Bouton résultats */
+.btn-sm {
+    display: inline-block;
+    padding: 6px 14px;
+    background: transparent;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--clr-muted);
+    transition: border-color .2s, color .2s, background .2s;
+    white-space: nowrap;
+}
+
+.btn-sm:hover {
+    border-color: var(--clr-accent);
+    color: var(--clr-accent);
+    background: rgba(56, 189, 248, 0.08);
+}
+
+/* ---------- Titre de section ---------- */
+.section-title {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    color: var(--clr-text);
+}
+
+/* ---------- Grille catégories ---------- */
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.cat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px;
+}
+
+.cat-id {
+    font-family: var(--font-body);
+    font-size: .8rem;
+    font-weight: 800;
+    color: var(--clr-accent);
+    letter-spacing: .1em;
+}
+
+.cat-libelle {
+    font-weight: 500;
+    font-size: .95rem;
+    color: var(--clr-text);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 500px) {
+    .stats-bar { flex-direction: column; }
+}

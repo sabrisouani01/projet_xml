@@ -1,0 +1,328 @@
+/* =====================================================
+   resultats.css — Page : Résultats des Concours
+   ===================================================== */
+
+/* ---------- Sélecteur de concours ---------- */
+.concours-selector {
+    padding: 24px 28px;
+    margin-bottom: 32px;
+}
+
+.sel-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    margin-bottom: 10px;
+}
+
+.sel-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.sel-row select {
+    flex: 1;
+    background: var(--clr-surface2);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    color: var(--clr-text);
+    padding: 11px 36px 11px 14px;
+    font-family: var(--font-body);
+    font-size: .95rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.sel-row select:focus {
+    border-color: var(--clr-accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+/* ---------- Méta du concours ---------- */
+.concours-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--clr-border);
+}
+
+.meta-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: var(--clr-surface2);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+}
+
+.meta-key {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--clr-muted);
+    font-weight: 700;
+}
+
+.meta-val {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--clr-text);
+}
+
+.coeff-val { color: var(--clr-accent2); }
+
+/* ---------- Podium ---------- */
+.podium-section {
+    margin-bottom: 36px;
+}
+
+.section-label {
+    font-family: var(--font-display);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    margin-bottom: 16px;
+}
+
+.podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 16px;
+}
+
+.podium-card {
+    flex: 1;
+    max-width: 220px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    padding: 24px 16px 20px;
+    text-align: center;
+    transition: border-color .25s, box-shadow .25s;
+    position: relative;
+}
+
+.podium-card:hover {
+    border-color: var(--clr-accent);
+    box-shadow: var(--shadow-glow);
+}
+
+.podium-first {
+    border-color: var(--clr-gold);
+    box-shadow: 0 0 28px rgba(245, 158, 11, 0.2);
+    transform: translateY(-12px);
+    background: linear-gradient(160deg, #1c2537 0%, #1a2035 100%);
+}
+
+.podium-medal {
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.podium-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: .9rem;
+    color: var(--clr-text);
+    margin-bottom: 8px;
+}
+
+.podium-score {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--clr-accent);
+    line-height: 1;
+}
+
+.podium-first .podium-score { color: var(--clr-gold); }
+
+.podium-crown {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--clr-gold);
+    color: var(--clr-bg);
+    font-family: var(--font-display);
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+}
+
+/* ---------- Tableau complet ---------- */
+.table-wrap {
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.table-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.formula-note {
+    font-size: .78rem;
+    color: var(--clr-muted);
+    font-style: italic;
+}
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+.data-table th {
+    padding: 12px 18px;
+    font-family: var(--font-display);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    text-align: left;
+    background: var(--clr-surface);
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--clr-border);
+    vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+.data-table tbody tr {
+    transition: background .15s;
+}
+
+.data-table tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
+
+/* Ligne vainqueur */
+.row-winner {
+    background: rgba(245, 158, 11, 0.06) !important;
+}
+
+.row-winner:hover {
+    background: rgba(245, 158, 11, 0.10) !important;
+}
+
+/* Cellules */
+.cell-rang  { text-align: center; }
+.medal      { font-size: 1.3rem; }
+.rank-num   { color: var(--clr-muted); font-size: .9rem; }
+
+.cell-name  { font-weight: 600; color: var(--clr-text); }
+
+.cell-num {
+    font-variant-numeric: tabular-nums;
+    color: var(--clr-muted);
+    text-align: right;
+}
+
+.cell-score {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--clr-text);
+}
+
+.score-max { color: var(--clr-gold); }
+
+/* Badges */
+.badge-winner {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: var(--clr-gold);
+    border-radius: 100px;
+    font-size: .75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-participant {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--clr-surface2);
+    border: 1px solid var(--clr-border);
+    color: var(--clr-muted);
+    border-radius: 100px;
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Animation d'entrée */
+@keyframes rowIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.row-animate { animation: rowIn .3s ease both; }
+
+/* ---------- État vide ---------- */
+.empty-state {
+    padding: 48px 32px;
+    text-align: center;
+    color: var(--clr-muted);
+}
+
+.link-accent {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--clr-accent);
+    font-weight: 600;
+    transition: opacity .2s;
+}
+
+.link-accent:hover { opacity: 0.75; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .podium { gap: 8px; }
+    .podium-first { transform: translateY(-8px); }
+    .podium-score { font-size: 1.2rem; }
+    .concours-meta { gap: 8px; }
+}
+
+@media (max-width: 480px) {
+    .podium { flex-direction: column; align-items: center; }
+    .podium-first { transform: none; }
+    .podium-card { max-width: 100%; width: 100%; }
+}
